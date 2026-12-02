@@ -3647,6 +3647,14 @@
       "image_source_url": "https://x.com/game_tktb/status/2124805155329843235",
       "image_source_index": 1,
       "image": "assets/img/awq/134.webp"
+    },
+    {
+      "round": 135,
+      "x_url": "https://x.com/game_tktb/status/2127341885609984396",
+      "image_index": 1,
+      "image_source_url": "https://x.com/game_tktb/status/2127341885609984396",
+      "image_source_index": 1,
+      "image": "assets/img/awq/135.webp"
     }
   ]
 }
