@@ -107,6 +107,10 @@
       "x_url": "https://x.com/4s2OPSnTR99wtWJ"
     },
     {
+      "name": "ムナチャン",
+      "x_url": "https://x.com/yR2y3RncMe7iU4m"
+    },
+    {
       "name": "天ぷらパーカー",
       "x_url": "https://x.com/tempu_radio"
     },
@@ -149,7 +153,7 @@
       "label": "シーズン3",
       "active": true,
       "start_round": 101,
-      "through_round": 133,
+      "through_round": 134,
       "entries": [
         {
           "round": 101,
@@ -1351,20 +1355,50 @@
           "round": 133,
           "listener": "週刊ゲームななめよみ",
           "points": 300
+        },
+        {
+          "round": 134,
+          "listener": "ume",
+          "points": 151
+        },
+        {
+          "round": 134,
+          "listener": "王夜",
+          "points": 10
+        },
+        {
+          "round": 134,
+          "listener": "天ぷらパーカー",
+          "points": 10
+        },
+        {
+          "round": 134,
+          "listener": "ムナチャン",
+          "points": 100
+        },
+        {
+          "round": 134,
+          "listener": "YOSHIHARU",
+          "points": 1
+        },
+        {
+          "round": 134,
+          "listener": "emuda",
+          "points": 1
         }
       ],
       "ranking": [
         {
           "listener": "王夜",
-          "points": 3300,
-          "awards": 17,
+          "points": 3310,
+          "awards": 18,
           "x_url": "https://x.com/Ouya08",
           "rank": 1
         },
         {
           "listener": "ume",
-          "points": 3015,
-          "awards": 33,
+          "points": 3166,
+          "awards": 34,
           "x_url": "https://x.com/ume_999",
           "rank": 2
         },
@@ -1384,22 +1418,22 @@
         },
         {
           "listener": "天ぷらパーカー",
-          "points": 2092,
-          "awards": 27,
+          "points": 2102,
+          "awards": 28,
           "x_url": "https://x.com/tempu_radio",
           "rank": 5
         },
         {
           "listener": "emuda",
-          "points": 2058,
-          "awards": 33,
+          "points": 2059,
+          "awards": 34,
           "x_url": "https://x.com/emuda01",
           "rank": 6
         },
         {
           "listener": "YOSHIHARU",
-          "points": 1452,
-          "awards": 20,
+          "points": 1453,
+          "awards": 21,
           "x_url": "https://x.com/hmaruSE",
           "rank": 7
         },
@@ -1488,6 +1522,13 @@
           "rank": 19
         },
         {
+          "listener": "ムナチャン",
+          "points": 100,
+          "awards": 1,
+          "x_url": "https://x.com/yR2y3RncMe7iU4m",
+          "rank": 20
+        },
+        {
           "listener": "誰でもない",
           "points": 100,
           "awards": 1,
@@ -1499,28 +1540,28 @@
           "points": 44,
           "awards": 6,
           "x_url": "https://x.com/yuijiro_u",
-          "rank": 21
+          "rank": 22
         },
         {
           "listener": "たけお",
           "points": 10,
           "awards": 1,
           "x_url": "https://x.com/shigatwi",
-          "rank": 22
+          "rank": 23
         },
         {
           "listener": "トラジャ",
           "points": 2,
           "awards": 2,
           "x_url": "https://x.com/torajaboost",
-          "rank": 23
+          "rank": 24
         },
         {
           "listener": "コロ",
           "points": 1,
           "awards": 1,
           "x_url": "https://x.com/sentaku_koro",
-          "rank": 24
+          "rank": 25
         }
       ]
     },
