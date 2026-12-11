@@ -54,11 +54,22 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def check_rss_games():
+    from update_from_rss import parse_games
+
+    title = "THE IDOLM@STER Dearly Stars"
+    desc = f"■登場ゲームタイトル（★=メイン）\n【本編】\n★{title}\n{title}\n・DQ\nhttps://example.org/\n■次の欄\n別の行"
+    assert parse_games(desc, {"DQ": "ドラゴンクエスト"}) == ([title, "ドラゴンクエスト"], [title])
+    assert parse_games("■登場ゲームタイトル\n-ゲーム ─副題─", {}) == (["ゲーム -副題-"], None)
+    assert parse_games("■登場ゲームタイトル（★=メイン）\nゲーム", {}) == (["ゲーム"], [])
+    print("PASS RSS game names, main markers, aliases and stable deduplication", flush=True)
+
+
 def check_game_search_links(root):
     # Real titles containing URL delimiters must reach search without truncation.
     cases = [(6, "クイズ&バラエティすくすく犬福"), (45, "パタポン1+2 リプレイ"),
              (57, "ダンジョンズ&ドラゴンズ"), (69, "ロックマン&フォルテ"),
-             (84, "DETECTIVE X CASE FILE #1『御仏の殺人』")]
+             (84, "DETECTIVE X CASE FILE #1『御仏の殺人』"), (120, "THE IDOLM@STER Dearly Stars")]
     for number, title in cases:
         page = (root / f"episodes/{number}.html").read_text(encoding="utf-8")
         links = [(html.unescape(href), html.unescape(label)) for href, label in
@@ -69,10 +80,11 @@ def check_game_search_links(root):
         for href in search_links:
             parsed = urlsplit(href)
             assert not parsed.fragment and parse_qs(parsed.query) == {"q": [title]}, (title, href)
-    print("PASS game search links preserve ampersands, plus signs and hashes", flush=True)
+    print("PASS game search links preserve ampersands, plus signs, hashes and @", flush=True)
 
 
 def check(root, reference):
+    check_rss_games()
     if reference:
         (root / "scripts/build_reference.py").write_bytes(reference)
         run(root, "scripts/build_reference.py")

@@ -26,10 +26,6 @@ SITE = json.loads((ROOT / "data/site.json").read_text(encoding="utf-8"))
 DATA_PATH = ROOT / "data/episodes.json"
 ALIAS_PATH = ROOT / "data/aliases.json"
 
-# 画像取得+縮小保存は fetch_images.py の共通処理を使う
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from fetch_images import download_image, IMG_DIR
-
 # タイトルにこの語が含まれていたらシリーズタグ候補を付ける
 SERIES_KEYWORDS = {
     "waruimura": ("わるい村", ["わるい村"]),
@@ -121,7 +117,27 @@ def parse_chapters(lines):
     return chapters
 
 
+def parse_games(desc, aliases):
+    """ゲーム名は1行1作品。作品名中の @ や末尾の - はそのまま残す。"""
+    star_format = bool(re.search(r"■[^\n]*登場ゲームタイトル[^\n]*★", desc))
+    games, mains = [], []
+    for line in parse_section(desc, ["登場ゲームタイトル"]):
+        if re.search(r"https?://|www\.|%[0-9A-Fa-f]{2}", line) or re.fullmatch(r"【[^】]*】", line):
+            continue
+        title = undash(line.lstrip("★・-").strip("　 "))
+        if not title:
+            continue
+        name = aliases.get(title, title)
+        games.append(name)
+        if line.startswith("★"):
+            mains.append(name)
+    # ★の凡例がある場合は空のリストも有効。旧形式では手動指定を維持する。
+    return list(dict.fromkeys(games)), list(dict.fromkeys(mains)) if star_format else None
+
+
 def main():
+    from fetch_images import download_image, IMG_DIR
+
     aliases = load_aliases()
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     by_num = {e["number"]: e for e in data["episodes"]}
@@ -133,7 +149,7 @@ def main():
     tree = ET.fromstring(xml_text)
     ns = {"itunes": "http://www.itunes.com/dtds/podcast-1.0.dtd"}
 
-    updated, created, images, locked, unknown_games = 0, 0, 0, 0, set()
+    updated, created, images, locked = 0, 0, 0, 0
 
     for item in tree.iter("item"):
         title = (item.findtext("title") or "").strip()
@@ -154,37 +170,7 @@ def main():
         audio_url = enc.get("url") if enc is not None else None
         duration = parse_duration(item.findtext("itunes:duration", default="", namespaces=ns))
 
-        # 見出しは時期により「主な登場ゲームタイトル」「主な登場作品」「主な登場タイトル」等
-        games_raw = parse_section(desc, ["登場ゲームタイトル"])
-        # 新フォーマット判定: 見出し行に★が含まれる回
-        # (例:「■主な登場ゲームタイトル（★=メインで語ったタイトル）」)は、
-        # ★付きの行をメイン(featured_games)として自動抽出する。★なし=メインなしの明示
-        star_format = bool(re.search(r"■[^\n]*(登場ゲームタイトル)[^\n]*★", desc))
-        games, mains = [], []
-        for g in games_raw:
-            s = g.strip()
-            # URL行・サブ見出し(【本編】等)はゲーム名ではないので除外
-            if re.search(r"https?://|www\.|%[0-9A-Fa-f]{2}", s):
-                continue
-            if re.fullmatch(r"【[^】]*】", s):
-                continue
-            is_main = s.startswith("★")
-            # 基本1行1タイトル。区切り文字利用時は@@@@部分を置き換えること。
-            for piece in re.split(r"[@@@@]", s):
-                # 箇条書き記号(・や-)と★は先頭からのみ除去。
-                # 末尾は空白だけ落とす(「HUNDRED LINE -最終防衛学園-」のような末尾の-を守る)
-                piece = piece.strip("　 ").lstrip("★・-").strip("　 ")
-                if not piece:
-                    continue
-                piece = undash(piece)
-                canonical = aliases.get(piece)
-                if canonical:
-                    games.append(canonical)
-                else:
-                    games.append(piece)
-                    unknown_games.add(piece)
-                if is_main:
-                    mains.append(canonical or piece)
+        games, mains = parse_games(desc, aliases)
         chapters = parse_chapters(parse_section(desc, ["チャプター"]))
         for c in chapters:
             c["label"] = undash(c["label"])
@@ -227,10 +213,9 @@ def main():
         if description:
             ep["description"] = description
         if games:
-            ep["games"] = sorted(set(games), key=games.index)
-        if star_format:
-            # 新フォーマットの回は概要欄が正: メイン指定を上書き(0件も「メインなし」として有効)
-            ep["featured_games"] = sorted(set(mains), key=mains.index)
+            ep["games"] = games
+        if mains is not None:
+            ep["featured_games"] = mains
         if chapters:
             ep["chapters"] = chapters
         ep["guid"] = guid
@@ -262,10 +247,6 @@ def main():
     DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"更新: {updated}件 / 新規: {created}件 / 画像取得: {images}件 / ロック保護: {locked}件")
-#    if unknown_games:
-#        print("--- 表記ゆれ辞書に未登録のゲーム名(必要ならaliases.jsonへ追加) ---")
-#        for g in sorted(unknown_games):
-#            print("  ", g)
 
     subprocess.run([sys.executable, str(ROOT / "scripts/build.py")], check=True)
 
