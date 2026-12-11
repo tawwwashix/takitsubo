@@ -26,6 +26,7 @@ python scripts/validate_site.py
 | `validation.py` | 出力前の入力JSON検証。型、重複、参照、日付、画像 |
 | `common.py` | ヘッダー・フッター・カード・書式・アセットバージョン |
 | `catalog.py` | エピソード内のゲーム情報、名寄せ、読み、診断用データ、DB集計 |
+| `search_data.py` | ゲーム名の正規化、DBと一覧の略称照合、検索JSONの生成・照合用データ |
 | `home.py` | トップページ・おすすめ回 |
 | `episodes.py` | エピソード一覧・個別ページ・検索JSON |
 | `series.py` | 名物企画一覧・個別ページ |

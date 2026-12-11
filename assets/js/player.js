@@ -199,21 +199,25 @@
       select(v); seekTo(Number(row.dataset.t)); play(); track("player_chapter", { ep: v.ep, t: Number(row.dataset.t) });
     }); });
     var copy = box.querySelector(".tkp-copy");
+    var copyLabel = copy && copy.textContent, copyTimer;
+    page.onDispose(function () { clearTimeout(copyTimer); });
     if (copy) copy.addEventListener("click", function () {
-      var t = Math.floor(matching() ? time() : v.start), url = v.url + (t > 0 ? "?t=" + t : ""), label = copy.innerHTML;
-      function done() {
+      var t = Math.floor(matching() ? time() : v.start), url = v.url + (t > 0 ? "?t=" + t : "");
+      function feedback(success) {
         if (page.signal.aborted) return;
-        copy.textContent = "✅ コピーしました！";
-        var timer = setTimeout(function () { copy.innerHTML = label; }, 1800);
-        page.onDispose(function () { clearTimeout(timer); });
+        clearTimeout(copyTimer);
+        copy.textContent = success ? "✅ コピーしました！" : "コピーできませんでした";
+        copyTimer = setTimeout(function () { copy.textContent = copyLabel; }, 1800);
       }
       function fallback() {
         if (page.signal.aborted) return;
         var ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select();
         var success = false; try { success = document.execCommand("copy"); } catch (e) {}
-        ta.remove(); if (success) done();
+        ta.remove(); copy.focus({ preventScroll: true }); feedback(success);
       }
-      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { feedback(true); }, fallback);
+      } else fallback();
       track("player_copy_link", { ep: v.ep, t: t });
     });
     if ("IntersectionObserver" in window) {

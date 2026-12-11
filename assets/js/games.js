@@ -19,16 +19,8 @@ window.Takitsubo.register(function (page) {
   var letterNav = document.querySelector(".gm-letter-nav");
   var topBlock = document.querySelector(".gm-top");
 
-  function norm(s) {
-    s = String(s);
-    if (s.normalize) s = s.normalize("NFKC");
-    return s.toLowerCase()
-      .replace(/[ぁ-ゖ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); })
-      .replace(/[\s　]/g, "");
-  }
-
   function apply(q) {
-    var key = norm(q);
+    var key = window.Takitsubo.searchKey(q);
     var shown = 0;
     items.forEach(function (el) {
       var hitQ = !key || (el.getAttribute("data-s") || "").indexOf(key) !== -1;
@@ -38,7 +30,9 @@ window.Takitsubo.register(function (page) {
       if (hit) shown++;
     });
     sections.forEach(function (sec) {
-      sec.hidden = !sec.querySelector(".gm-item:not([hidden])");
+      var count = sec.querySelectorAll(".gm-item:not([hidden])").length;
+      sec.hidden = !count;
+      sec.querySelector(".gm-letter-count").textContent = count;
     });
     // 絞り込み中は「よく語られている」と五十音ナビを畳む
     var filtering = key.length > 0 || flv !== "all";
@@ -68,9 +62,7 @@ window.Takitsubo.register(function (page) {
     b.addEventListener("click", function () {
       var v = b.getAttribute("data-flv");
       flv = (v === flv) ? "all" : v; // 同じボタンをもう一度押すと解除
-      filterBtns.forEach(function (x) {
-        x.classList.toggle("on", x.getAttribute("data-flv") === flv);
-      });
+      window.Takitsubo.setFilter(filterBtns, "flv", flv);
       apply(input.value);
     });
   });
@@ -78,12 +70,8 @@ window.Takitsubo.register(function (page) {
   var params = new URLSearchParams(location.search);
   var q = params.get("q");
   var f = params.get("f");
-  if (f === "lv3" || f === "s3") {
-    flv = f;
-    filterBtns.forEach(function (x) {
-      x.classList.toggle("on", x.getAttribute("data-flv") === flv);
-    });
-  }
+  if (f === "lv3" || f === "s3") flv = f;
+  window.Takitsubo.setFilter(filterBtns, "flv", flv);
   if (q) input.value = q;
   if (q || flv !== "all") {
     apply(input.value);

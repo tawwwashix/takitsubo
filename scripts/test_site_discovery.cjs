@@ -52,6 +52,29 @@ fs.mkdirSync(out, {recursive:true});
     await page.locator('#gmQ').waitFor();
     assert.equal(await page.locator('#gmQ').inputValue(),'風来のシレン');
     assert(await page.locator('.gm-item:not([hidden])').count()>0);
+    const checkCounts = async () => assert(await page.locator('.gm-section').evaluateAll(sections =>
+      sections.every(section => Number(section.querySelector('.gm-letter-count').textContent) ===
+        section.querySelectorAll('.gm-item:not([hidden])').length)));
+    await checkCounts();
+    await page.locator('#gmQ').fill('ＦＦ６');
+    assert.deepEqual(await page.locator('.gm-item:visible .gm-item-title').allTextContents(), ['ファイナルファンタジーVI']);
+    await page.locator('#gmClear').click();
+    await checkCounts();
+    await page.goto(base + '/episodes/?q=%231');
+    await page.locator('#list .ep-card').first().waitFor();
+    const numbers = () => page.locator('#list .ep-hash').allTextContents();
+    assert.deepEqual(await numbers(), ['#1']);
+    for (const [term, number] of [['#0',0],['第１００回',100],['＃１００',100]]) {
+      await page.fill('#q', term);
+      assert.deepEqual(await numbers(), ['#' + number]);
+    }
+    await page.fill('#q', 'どらくえ');
+    const card = page.locator('.ep-card:has(a[href="5.html"])');
+    assert.match(await card.innerText(), /ドラゴンクエストIII/);
+    await page.locator('[data-tag="記念回"]').click();
+    assert.equal(await page.locator('[data-tag="記念回"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await card.count(), 0);
+    console.log('PASS exact episode numbers, aliases, matched-game labels, tag state and database section counts');
     console.log('PASS four widths, four recommended cards, empty query, Enter, special characters, search results and database handoff');
 
     // The same audio element must keep playing through the form submission.

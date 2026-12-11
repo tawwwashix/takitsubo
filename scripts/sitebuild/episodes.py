@@ -1,9 +1,10 @@
 """Episode list/detail HTML and lightweight search data."""
 import json
 import urllib.parse
-from .catalog import LEVEL_MARK, _shindan_norm, episode_game_entries, game_slug_map, sanbun_titles
+from .catalog import LEVEL_MARK, game_slug_map, sanbun_titles
 from .common import SVG, av, ep_card, ep_image, episode_description_html, fmt_dur_min, footer, head, header, jd, related_eps, sec_title, service_buttons, time_to_sec, x_post_url
-from .context import EPS, ROOT, SERIES, SITE, esc
+from .context import EPS, ROOT, SERIES, SITE, SOURCES, esc
+from .search_data import episode_game_entries, game_key, search_data
 from .output import write_output
 
 
@@ -80,11 +81,11 @@ def build_episode_pages():
         if e["games"]:
             # タグはデータベースの個別ページへ(索引に無いものは従来どおり検索へ)。
             # メイン(★)と3分ゲーム紹介のタイトルはDB索引と同じ色分けで目立たせる
-            feat_keys = {_shindan_norm(x) for x in e.get("featured_games", [])}
-            sanbun_keys = {_shindan_norm(x) for x in sanbun_titles(e)}
+            feat_keys = {game_key(x) for x in e.get("featured_games", [])}
+            sanbun_keys = {game_key(x) for x in sanbun_titles(e)}
             gtags = ""
             for _, g in episode_game_entries(e):  # 見出し行・注記行はDB側と同じ規則で除外
-                k = _shindan_norm(g)
+                k = game_key(g)
                 slug = slug_map.get(k)
                 href = f"../games/{slug}.html" if slug else f"index.html?q={urllib.parse.quote(g, safe='')}"
                 if k in feat_keys:
@@ -210,7 +211,7 @@ def build_episode_pages():
         # ⭐この回のメインゲーム: タイトル直下にDBリンク付きチップで最大5つ
         feat_chips = ""
         for name in e.get("featured_games", [])[:5]:
-            slug = slug_map.get(_shindan_norm(name))
+            slug = slug_map.get(game_key(name))
             href = f"../games/{slug}.html" if slug else f"index.html?q={urllib.parse.quote(name, safe='')}"
             feat_chips += f'<a class="tag t3" href="{href}">{LEVEL_MARK[3]}{esc(name)}</a>'
         feat_html = f'<div class="ep-hero-games">{feat_chips}</div>' if feat_chips else ""
@@ -257,12 +258,5 @@ def build_episode_pages():
 
 
 def build_search_json():
-    """一覧ページの検索が読む軽量JSON。表示に使う項目だけ残す
-    (episodes.json の image_src 等の内部情報は公開物に含めない)"""
-    slim = [
-        {"number": e["number"], "title": e["title"], "date": e["date"],
-         "tags": e["tags"], "games": [g for _, g in episode_game_entries(e)],
-         "image": e.get("image")}
-        for e in EPS
-    ]
-    write_output(ROOT / "data/search.json", json.dumps({"episodes": slim}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    data = json.dumps(search_data(SOURCES), ensure_ascii=False, separators=(",", ":"))
+    write_output(ROOT / "data/search.json", data, encoding="utf-8")

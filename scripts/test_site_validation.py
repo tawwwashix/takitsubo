@@ -142,6 +142,7 @@ def main():
         assert gate.returncode == 1 and 'missing local reference' in gate.stderr, gate.stderr
         index.write_bytes(original)
         for markup, expected in [('<a href="#missing-anchor">broken</a>', 'missing anchor'),
+                                  ('<div data-css="assets/css/missing.css"></div>', 'missing local reference'),
                                   ('<div id="repeated"></div><div id="repeated"></div>', 'duplicate IDs')]:
             index.write_text(original.decode('utf-8') + markup, encoding='utf-8')
             rejects(lambda: audit_generated(root, source), expected)
@@ -159,10 +160,13 @@ def main():
         missing.write_bytes(original_404)
         search_path = root / 'data/search.json'
         original_search = search_path.read_bytes()
-        search = json.loads(original_search)
-        search['episodes'][0]['title'] = 'stale search'
-        write_json(search_path, search)
-        rejects(lambda: audit_generated(root, source), 'stale or inconsistent')
+        for change in (lambda d: d['episodes'][0].update(title='stale search'),
+                       lambda d: d['episodes'][0].update(games=['stale game']),
+                       lambda d: d.pop('gameAliases')):
+            search = json.loads(original_search)
+            change(search)
+            write_json(search_path, search)
+            rejects(lambda: audit_generated(root, source), 'stale or inconsistent')
         search_path.write_bytes(original_search)
         sitemap = root / 'sitemap.xml'
         original_sitemap = sitemap.read_bytes()

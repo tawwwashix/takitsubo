@@ -63,6 +63,23 @@ function silentWav(seconds) {
       console.log('PASS audio retry, resume position and warning cleanup via ' + (miniRetry ? 'persistent mini player' : 'episode player'));
 
       if (!miniRetry) {
+        // Keep repeated clipboard tests independent of the OS clipboard.
+        await page.evaluate(() => {
+          Object.defineProperty(navigator, 'clipboard', {value: {writeText: async () => {}}});
+        });
+        const copy = page.locator('.tkp-copy'), label = await copy.textContent();
+        await copy.click();
+        await copy.click();
+        assert.match(await copy.textContent(), /コピーしました/);
+        await page.waitForFunction(text => document.querySelector('.tkp-copy').textContent === text, label, {timeout:5000});
+        await page.evaluate(() => {
+          navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+          document.execCommand = () => false;
+        });
+        await copy.click();
+        assert.match(await copy.textContent(), /コピーできません/);
+        console.log('PASS repeated timestamp copy resets the label and denied clipboard reports failure');
+
         await page.evaluate(() => {
           const marker = document.createElement('div');
           marker.id = 'alreadyInert'; marker.inert = true; document.body.appendChild(marker);
@@ -108,6 +125,15 @@ function silentWav(seconds) {
       assert.deepEqual(await icons(), originalIcons, 'persistent icons must not resolve relative to the new page');
     }
     for (const url of await icons()) assert.equal((await iconContext.request.get(url)).status(), 200);
+    await iconPage.route('**/data/search.json*', route => route.fulfill({status:503, json:{episodes:[]}}));
+    await iconPage.goto(base + '/episodes/');
+    await iconPage.locator('#list p').waitFor();
+    await iconPage.fill('#q', 'マリオ');
+    await iconPage.locator('.filter-btn[data-tag]').nth(1).click();
+    assert.match(await iconPage.innerText('#list'), /読み込みに失敗/);
+    assert(await iconPage.locator('#empty').isHidden());
+    assert.equal(await iconPage.innerText('#count'), '');
+    console.log('PASS a search outage stays distinct from zero results after typing and filtering');
     await iconContext.close();
     console.log('PASS favicon and touch-icon URLs stay valid across root and nested-page navigation');
   } finally {

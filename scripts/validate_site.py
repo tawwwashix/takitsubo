@@ -9,6 +9,7 @@ import sys
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
+from sitebuild.search_data import search_data
 from sitebuild.validation import load_sources, ValidationError
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +30,7 @@ class Page(HTMLParser):
             self.canonical.append(attrs.get('href'))
         if tag == 'meta' and attrs.get('name') == 'robots':
             self.noindex = 'noindex' in attrs.get('content', '').split(',')
-        for key in ('href', 'src', 'poster', 'action', 'data-full', 'data-module', 'data-source', 'data-share-module'):
+        for key in ('href', 'src', 'poster', 'action', 'data-full', 'data-module', 'data-source', 'data-share-module', 'data-css'):
             if attrs.get(key):
                 self.refs.append((tag, key, attrs[key]))
 
@@ -109,10 +110,8 @@ def audit_generated(root, sources):
         locs = []
         errors.append(f'sitemap.xml: {error}')
     try:
-        search = json.loads((root / 'data/search.json').read_text(encoding='utf-8'))['episodes']
-        fields = ('number', 'title', 'date', 'tags', 'image')
-        expected = [{key: e.get(key) for key in fields} for e in sources['episodes']['episodes']]
-        if [{key: e.get(key) for key in fields} for e in search] != expected:
+        search = json.loads((root / 'data/search.json').read_text(encoding='utf-8'))
+        if search != search_data(sources):
             errors.append('data/search.json: stale or inconsistent episode data; run the full build')
         diagnosis = json.loads((root / 'data/shindan.json').read_text(encoding='utf-8'))
         if diagnosis['latest_episode'] != max(e['number'] for e in sources['episodes']['episodes']):

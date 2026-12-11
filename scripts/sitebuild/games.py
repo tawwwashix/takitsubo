@@ -1,19 +1,15 @@
 """Game database index and generated title detail pages."""
-import json
-from .catalog import GAME_SECTIONS, LEVEL_BADGE, LEVEL_MARK, _game_aliases_for, _n_light, _to_kata, game_item_href, games_db, games_series_map
+from .catalog import GAME_SECTIONS, LEVEL_BADGE, LEVEL_MARK, _n_light, _to_kata, game_item_href, games_db, games_series_map
 from .common import SVG, ep_image, footer, head, header, jd, sec_title, time_to_sec
-from .context import EPS_BY_NUM, EP_COUNT, ROOT, SITE, esc
+from .context import EPS_BY_NUM, EP_COUNT, ROOT, SITE, SOURCES, esc
+from .search_data import game_aliases
 from .output import write_output
 
 
 def build_games():
     (ROOT / "games").mkdir(exist_ok=True)
     items = games_db()
-    try:
-        alias_data = json.loads((ROOT / "data/aliases.json").read_text(encoding="utf-8"))
-        alias_pairs = [(a, t["canonical"]) for t in alias_data.get("titles", []) for a in t.get("aliases", [])]
-    except FileNotFoundError:
-        alias_pairs = []
+    aliases = game_aliases(SOURCES["aliases"]["titles"], (i["key"] for i in items))
 
     total = len(items)
     nobe = sum(i["count"] for i in items)
@@ -44,7 +40,7 @@ def build_games():
 
     def item_card(i, child=False):
         search_key = _to_kata(_n_light(i["title"])) + _to_kata(_n_light(i["reading"]))
-        for a in _game_aliases_for(i, alias_pairs):
+        for a in aliases[i["key"]]:
             search_key += _to_kata(_n_light(a))
         mark = LEVEL_MARK[i["max_level"]]
         has_sanbun = any(x["level"] == 2 for x in i["eps"])

@@ -1,28 +1,8 @@
 """Game catalog normalization, readings, grouping and diagnosis pool."""
-import json
 import re
 import unicodedata
-from .context import EPS, EPS_BY_NUM, ROOT
-
-
-def _shindan_norm(t):
-    """表記ゆれの名寄せ用キー: 全半角統一・末尾の括弧注記除去・スペース/末尾記号除去"""
-    s = unicodedata.normalize("NFKC", t)
-    s = re.sub(r"^.*?GOTY\d{4}[:：]", "", s, flags=re.I)  # 「○○のYourGOTY2025:」等の企画プレフィックス
-    s = s.strip("『』「」")
-    s = s.replace("─", "-").replace("―", "-").replace("‐", "-")  # ダッシュ類を統一
-    s = re.sub(r"[(（][^)）]*[)）]\s*$", "", s)  # 「タイトル(Steam版)」等の末尾注記
-    s = re.sub(r"[\s　]", "", s).lower()
-    return s.rstrip("-ー–—・:：")
-
-
-def episode_game_entries(e):
-    """概要欄のゲームリストから索引・診断の対象行だけを返す(共通の除外規則)。
-    見出し行(【…】)・注記付き行(※)・まとめ行(／)は対象外"""
-    for i, g in enumerate(e["games"]):
-        if g.startswith("【") or "※" in g or "／" in g:
-            continue
-        yield i, g
+from .context import EPS, EPS_BY_NUM, SOURCES
+from .search_data import episode_game_entries, game_key
 
 
 def shindan_pool():
@@ -46,16 +26,16 @@ def shindan_pool():
     for e in EPS:
         # メイン指定(featured_games)の回は、そのタイトルのジャケットとして最優先
         for name in e.get("featured_games", []):
-            key_norm = _shindan_norm(name)
+            key_norm = game_key(name)
             if key_norm:
                 bump(key_norm, name, e["number"], 300)
         # 3分ゲーム紹介で扱った回は次点(索引と母集団を揃えるため、リスト外のタイトルも拾う)
         for name in sanbun_titles(e):
-            key_norm = _shindan_norm(name)
+            key_norm = game_key(name)
             if key_norm:
                 bump(key_norm, name, e["number"], 200)
         for i, g in episode_game_entries(e):
-            key_norm = _shindan_norm(g)
+            key_norm = game_key(g)
             if not key_norm:
                 continue
             pos_score = max(0, 10 - i)  # 概要欄の先頭に近いほどメインの話題
@@ -100,10 +80,7 @@ GYO_ROWS = [
 GAME_SECTIONS = [g[0] for g in GYO_ROWS] + ["英数", "記号", "その他"]
 
 
-try:
-    READINGS = json.loads((ROOT / "data/game_readings.json").read_text(encoding="utf-8"))["readings"]
-except FileNotFoundError:
-    READINGS = {}
+READINGS = SOURCES["game_readings"]["readings"]
 
 
 def game_reading(title):
@@ -185,17 +162,17 @@ def games_db():
         if e["games"] and "featured_games" not in e:
             print(f"  ⚠ #{e['number']}: featured_games(★)が未設定。概要欄の見出しに「★=メインで語ったタイトル」があるか確認を")
         for name in e.get("featured_games", []):
-            k = _shindan_norm(name)
+            k = game_key(name)
             if k:
                 featured.setdefault(e["number"], set()).add(k)
                 note(k, name, e["number"])
         for name in sanbun_titles(e):
-            k = _shindan_norm(name)
+            k = game_key(name)
             if k:
                 sanbun.setdefault(e["number"], set()).add(k)
                 note(k, name, e["number"])
         for _, g in episode_game_entries(e):
-            k = _shindan_norm(g)
+            k = game_key(g)
             if k:
                 note(k, g, e["number"])
     items, used_slugs = [], {}
@@ -250,13 +227,10 @@ def games_series_map():
     items = games_db()
     by_key = {i["key"]: i for i in items}
 
-    try:
-        overrides = json.loads((ROOT / "data/game_series.json").read_text(encoding="utf-8")).get("series", {})
-    except FileNotFoundError:
-        overrides = {}
+    overrides = SOURCES["game_series"]["series"]
     ov = {}
     for parent_title, o in overrides.items():
-        pk = _shindan_norm(parent_title)
+        pk = game_key(parent_title)
         if pk in by_key:
             ov[pk] = o
         else:
@@ -268,7 +242,7 @@ def games_series_map():
             continue
         o = ov.get(i["key"], {})
         if o.get("stem"):
-            stem = _shindan_norm(o["stem"])
+            stem = game_key(o["stem"])
             min_len = 1  # 明示された語幹は長さ制限なし
         else:
             # 名寄せキーは末尾の長音等を落とすので、語幹にも同じ正規化を適用して比較する
@@ -280,7 +254,7 @@ def games_series_map():
     removed = {}  # 親キー → 外す子キーの集合
     for pk, o in ov.items():
         for t in o.get("remove", []):
-            removed.setdefault(pk, set()).add(_shindan_norm(t))
+            removed.setdefault(pk, set()).add(game_key(t))
 
     child_of, children_of = {}, {}
     for i in items:
@@ -299,7 +273,7 @@ def games_series_map():
     page_children_of = {k: list(v) for k, v in children_of.items()}
     for pk, o in ov.items():
         for t in o.get("add", []):
-            ck = _shindan_norm(t)
+            ck = game_key(t)
             if ck not in by_key:
                 print(f"  ⚠ game_series.json: add指定「{t}」が索引に見つかりません")
                 continue
@@ -340,12 +314,3 @@ LEVEL_BADGE = {
 
 
 LEVEL_MARK = {3: "⭐", 2: "🍜", 1: "📑", 0: ""}
-
-
-def _game_aliases_for(item, alias_pairs):
-    """タイトルに対応する略称(検索用)を返す"""
-    out = []
-    for alias, canonical in alias_pairs:
-        if _shindan_norm(canonical) and _shindan_norm(canonical) in item["key"]:
-            out.append(alias)
-    return out

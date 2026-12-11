@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import urllib.parse
-from .catalog import episode_game_entries
+from .search_data import episode_game_entries
 from .context import EPS, ROOT, SITE, esc
 
 

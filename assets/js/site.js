@@ -1,3 +1,18 @@
+// 番組検索と滝壺DBで、全半角・かな・英字・空白を同じように扱う。
+window.Takitsubo.searchKey = function (text) {
+  return text.normalize("NFKC").toLowerCase().replace(/\s/g, "").replace(/[ぁ-ゖ]/g, function (ch) {
+    return String.fromCharCode(ch.charCodeAt(0) + 0x60);
+  });
+};
+
+window.Takitsubo.setFilter = function (buttons, key, value) {
+  buttons.forEach(function (button) {
+    var selected = button.dataset[key] === value;
+    button.classList.toggle("on", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+};
+
 window.Takitsubo.register(function (page) {
 /* Shared search entry: use the existing results page while keeping audio alive. */
 document.querySelectorAll('.episode-search').forEach(function (form) {
