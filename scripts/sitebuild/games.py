@@ -157,13 +157,14 @@ def build_games():
             summary = "トークの中で、ちらっと話題に出たタイトルです。"
 
         rows = ""
+        has_time_links = False
         for x in eps_sorted:
             e = EPS_BY_NUM[x["num"]]
             img = ep_image(e)
             art = (f'<img class="gm-ep-img" src="../{img}" alt="" loading="lazy">' if img
                    else f'<span class="gm-ep-img gm-ep-num">#{e["number"]}</span>')
             cls, label = LEVEL_BADGE[x["level"]]
-            # 該当チャプター: 音声のある回は「▶ その話題の頭から再生」リンクにする
+            # 時刻付きの回ページを開く。サイト内移動中の音声は継続する。
             # (行全体のリンクは a.gm-ep-main の透明レイヤーが担い、チップはその上に載る)
             chap_html = ""
             if x["chapters"]:
@@ -171,8 +172,9 @@ def build_games():
                 for c in x["chapters"][:3]:
                     sec = time_to_sec(c["time"])
                     if e.get("audio") and sec is not None:
+                        has_time_links = True
                         chips += (f'<a class="gm-chap play" href="../episodes/{e["number"]}.html?t={sec}" '
-                                  f'title="第{e["number"]}回をこの話題の頭から再生">▶ {esc(c["time"])}〜 {esc(c["label"])}</a>')
+                                  f'title="第{e["number"]}回を{esc(c["time"])}の位置で開く">▶ {esc(c["time"])}〜 {esc(c["label"])}</a>')
                     else:
                         chips += f'<span class="gm-chap">⏱ {esc(c["time"])}〜 {esc(c["label"])}</span>'
                 chap_html = f'<span class="gm-chaps">{chips}</span>'
@@ -251,6 +253,10 @@ def build_games():
                 {"@type": "ListItem", "position": 3, "name": title},
             ],
         }
+        time_hint = (
+            "🎧 ▶付きの時刻を選び、移動先で再生ボタンを押すと、その話題から聴けます。"
+            "再生中の回を開いたときは、聴いていた位置を保ちます。<br>"
+        ) if has_time_links else ""
         page = head(f"{title} が語られた回",
                     f"ゲーム系ポッドキャスト「ゲームの滝壺」で「{title}」が話題に出たエピソード一覧。登場{i['count']}回。{summary}",
                     root, f"games/{i['slug']}.html", og_image=best_img, jsonld=crumbs_ld)
@@ -266,7 +272,7 @@ def build_games():
 {agg_html}
 {series_html}
 {rel_html}
-<div class="info-box" style="margin-top:22px;">🎧 ▶付きの時刻を押すと、その話題の頭からその場で再生できます。
+<div class="info-box" style="margin-top:22px;">{time_hint}
 「{esc(title)}」の話がもっと聴きたくなったら、<a href="../otayori.html">おたより</a>でリクエストしてもらえると番組が喜びます。</div>
 <p style="text-align:center;margin-top:18px;"><a class="service-btn" style="display:inline-flex;" href="../shindan.html">👑 あなたに"ふさわしい一本"を診断する</a></p>
 </main>"""
