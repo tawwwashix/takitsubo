@@ -1448,7 +1448,7 @@
         },
         {
           "round": 136,
-          "listener": "emuda(エムダ)",
+          "listener": "emuda",
           "points": 1
         }
       ],
@@ -1490,8 +1490,8 @@
         },
         {
           "listener": "emuda",
-          "points": 2069,
-          "awards": 35,
+          "points": 2070,
+          "awards": 36,
           "x_url": "https://x.com/emuda01",
           "rank": 6
         },
@@ -1620,13 +1620,6 @@
           "awards": 2,
           "x_url": "https://x.com/torajaboost",
           "rank": 24
-        },
-        {
-          "listener": "emuda(エムダ)",
-          "points": 1,
-          "awards": 1,
-          "x_url": null,
-          "rank": 25
         },
         {
           "listener": "コロ",
