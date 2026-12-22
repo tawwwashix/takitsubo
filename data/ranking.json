@@ -3781,7 +3781,10 @@
     {
       "round": 138,
       "x_url": "https://x.com/game_tktb/status/2134952027570802717",
-      "image_index": 1
+      "image_index": 1,
+      "image_source_url": "https://x.com/game_tktb/status/2134952027570802717",
+      "image_source_index": 1,
+      "image": "assets/img/awq/138.webp"
     }
   ]
 }
