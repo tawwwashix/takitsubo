@@ -5,7 +5,7 @@
   python scripts/sync_awq.py --build
 
 Google Sheetsをランキングの原本とし、data/ranking.json を生成する。
-出題画像はXの公式埋め込み表示から画像IDを取得し、初回だけローカルへ保存する。
+出題画像はXの投稿プレビューを優先して画像IDを取得し、初回だけローカルへ保存する。
 一度保存した画像はX側へ再問い合わせしないため、公開済みページはXの状態に依存しない。
 """
 from __future__ import annotations
@@ -25,6 +25,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
+from html.parser import HTMLParser
 
 from PIL import Image, ImageOps
 
@@ -51,10 +52,10 @@ X_ACCOUNT_RE = re.compile(r"^https://x\.com/[A-Za-z0-9_]+/?$")
 MEDIA_ID_RE = re.compile(r"https://pbs\.twimg\.com/media/([A-Za-z0-9_-]+)")
 
 
-def fetch_bytes(url: str, *, accept: str = "*/*", timeout: int = 30) -> bytes:
+def fetch_bytes(url: str, *, accept: str = "*/*", timeout: int = 30, user_agent: str = USER_AGENT) -> bytes:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": USER_AGENT, "Accept": accept},
+        headers={"User-Agent": user_agent, "Accept": accept},
     )
     with urllib.request.urlopen(req, timeout=timeout) as response:
         data = response.read(25 * 1024 * 1024 + 1)
@@ -416,23 +417,55 @@ def parse_quizzes(rows: list[list[str]]) -> list[dict]:
     return quizzes
 
 
-def extract_media_ids(x_url: str) -> list[str]:
+class PostPreview(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "meta":
+            meta = dict(attrs)
+            if meta.get("property") == "og:image":
+                self.images.append(meta.get("content") or "")
+
+
+def extract_media_ids(x_url: str, image_index: int) -> list[str]:
     status_id = X_POST_RE.match(x_url).group(1)
+    errors = []
+    # プレビューは複数画像を合成することがあり、2枚目以降の順序も保証しない。
+    if image_index == 1:
+        try:
+            preview = PostPreview()
+            raw = fetch_bytes(x_url, accept="text/html,*/*", user_agent="Twitterbot/1.0")
+            preview.feed(raw.decode("utf-8", "replace"))
+            preview.close()
+            if len(preview.images) == 1:
+                match = MEDIA_ID_RE.match(preview.images[0])
+                if match:
+                    print(f"X投稿 {status_id}: Twitterbot/1.0 で画像URLを取得")
+                    return [match.group(1)]
+            errors.append("Twitterbot: og:imageから単一の画像を特定できません")
+        except Exception as exc:
+            errors.append(f"Twitterbot: {exc}")
+
     urls = [
-        f"https://platform.twitter.com/embed/Tweet.html?id={status_id}&dnt=true&theme=light",
-        x_url,
+        ("埋め込み", f"https://platform.twitter.com/embed/Tweet.html?id={status_id}&dnt=true&theme=light"),
+        ("通常投稿", x_url),
     ]
-    for url in urls:
+    for label, url in urls:
         try:
             source = fetch_bytes(url, accept="text/html,*/*").decode("utf-8", "replace")
-        except Exception:
+        except Exception as exc:
+            errors.append(f"{label}: {exc}")
             continue
         decoded = html.unescape(source).replace("\\/", "/")
         decoded = urllib.parse.unquote(decoded)
         media_ids = list(dict.fromkeys(MEDIA_ID_RE.findall(decoded)))
-        if media_ids:
+        if len(media_ids) >= image_index:
+            print(f"X投稿 {status_id}: {label}で画像URLを取得")
             return media_ids
-    raise RuntimeError("X投稿から画像URLを取得できませんでした")
+        errors.append(f"{label}: {len(media_ids)}枚検出")
+    raise RuntimeError(f"X投稿の{image_index}枚目を取得できませんでした（{' / '.join(errors)}）")
 
 
 def save_media_image(media_id: str, destination: pathlib.Path) -> None:
@@ -477,14 +510,10 @@ def sync_quiz_images(
         if needs_download:
             try:
                 media_ids = post_cache.get(quiz["x_url"])
-                if media_ids is None:
-                    media_ids = extract_media_ids(quiz["x_url"])
+                if media_ids is None or len(media_ids) < quiz["image_index"]:
+                    media_ids = extract_media_ids(quiz["x_url"], quiz["image_index"])
                     post_cache[quiz["x_url"]] = media_ids
                 image_position = quiz["image_index"] - 1
-                if image_position >= len(media_ids):
-                    raise RuntimeError(
-                        f"画像{quiz['image_index']}を指定していますが、投稿には{len(media_ids)}枚しかありません"
-                    )
                 save_media_image(media_ids[image_position], destination)
                 downloaded += 1
                 quiz["image_source_url"] = quiz["x_url"]
