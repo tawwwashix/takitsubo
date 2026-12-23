@@ -12380,6 +12380,77 @@
    "duration": 5780,
    "image": "assets/img/ep/137.jpg",
    "image_src": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/41189133/41189133-1797422680129-b1dfff5f1c494.jpg"
+  },
+  {
+   "number": 138,
+   "title": "みんなで探せ！マドリカ不動産の出口「30秒で記憶しな！」",
+   "tags": [],
+   "series": null,
+   "description": "『みんなで探せ！マドリカ不動産の出口』について紹介します！\n印刷した用紙を使うのでやや準備のハードルがありますが、その分かなり盛り上がります！！\n\nDLコード提供：ギフトテンインダストリ様\nストアページ：\nhttps://store-jp.nintendo.com/item/software/D70010000137715\n\n■チャプター\n(00:00)オープニング\n(01:30)みんなで探せ！マドリカ不動産の出口\n(20:02)わるいアイテム目撃情報\n(26:36)滝壺3分ゲーム紹介（Big Top Escape: 3 Minutes）\n(29:56)おたより紹介\n(43:17)アートワーククイズ\n(50:52)エンディング\n\n■主な登場ゲームタイトル（★=メインで語ったタイトル）\n【本編】\n★みんなで探せ！マドリカ不動産の出口\nマドリカ不動産\n\n【わるいアイテム目撃情報】\n鮫！鮫！鮫！\n\n【3分ゲーム紹介】\nBig Top Escape: 3 Minutes\nhttps://masa-k-dev.itch.io/big-top-escape-3-minutes\n\n【おたより紹介】\nミステリーアドベンチャー 犯人はメイド\nhttps://store.steampowered.com/app/4087550/%E3%83%9F%E3%82%B9%E3%83%86%E3%83%AA%E3%83%BC%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC_%E7%8A%AF%E4%BA%BA%E3%81%AF%E3%83%A1%E3%82%A4%E3%83%89/\n\n立ち絵が変なポーズの恋愛アドベンチャー\nhttps://store.steampowered.com/app/2809960/%E7%AB%8B%E3%81%A1%E7%B5%B5%E3%81%8C%E5%A4%89%E3%81%AA%E3%83%9D%E3%83%BC%E3%82%BA%E3%81%AE%E6%81%8B%E6%84%9B%E3%82%A2%E3%83%89%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC/\nロマンシング サガ2 リベンジオブザセブン\nMonster Train 2\n調色マスター\n重ねて色をつくるゲーム\n\n【アートワーククイズ】\nPUKEY GODDESS SHOT TRICK\nPW7A\nシュ～ペロ\n\n【エンディング】\nモンスターハンターワイルズ：アセンダンス\nレイトン教授と蒸気の新世界\nMONOMOON\n原神\nてつまん ばにーがーでん\n\n■今週のゲーム実況\nMONOMOON\nhttps://www.youtube.com/live/qnp3LM2JuJA\n\n■ゲームの滝壺公式サイト\nhttps://game-takitsubo.com/\n\n■出演\n夜中たわし：https://x.com/tawwwashix\nひゅうま：https://x.com/hyuuma_tktb\nイチィゴォー：https://x.com/ichigo_tktb\n\n■使用BGM・SE\n夢物語 / 騒音のない世界：https://www.youtube.com/watch?v=6AOOtngbVF8\n優日のすたるじっく：https://www.youtube.com/@nostalgic_BGM\nきらきら魔法ガール / ゆめひつじ：https://www.youtube.com/watch?v=dgl43v4swfI\n効果音ラボ：https://soundeffect-lab.info/\nOtoLogic：https://otologic.jp\n\n■おたよりはこちら\nおたよりフォーム\nhttps://forms.gle/jot3ETXF19whQUEP9\nメールアドレス\ngame.tktb@gmail.com\n\n■SNS等\n公式X（旧Twitter）\nhttps://x.com/game_tktb\n\nインスタグラム\nhttps://www.instagram.com/game_tktb/\n\nYouTubeチャンネル\nhttps://www.youtube.com/@game-tktb\n\n感想等、ハッシュタグ #ゲームの滝壺 で投稿いただければ大変励みになります！",
+   "games": [
+    "みんなで探せ！マドリカ不動産の出口",
+    "マドリカ不動産",
+    "鮫！鮫！鮫！",
+    "Big Top Escape: 3 Minutes",
+    "ミステリーアドベンチャー 犯人はメイド",
+    "立ち絵が変なポーズの恋愛アドベンチャー",
+    "ロマンシング サガ2 リベンジオブザセブン",
+    "Monster Train 2",
+    "調色マスター",
+    "重ねて色をつくるゲーム",
+    "PUKEY GODDESS SHOT TRICK",
+    "PW7A",
+    "シュ～ペロ",
+    "モンスターハンターワイルズ：アセンダンス",
+    "レイトン教授と蒸気の新世界",
+    "MONOMOON",
+    "原神",
+    "てつまん ばにーがーでん"
+   ],
+   "chapters": [
+    {
+     "time": "00:00",
+     "label": "オープニング"
+    },
+    {
+     "time": "01:30",
+     "label": "みんなで探せ！マドリカ不動産の出口"
+    },
+    {
+     "time": "20:02",
+     "label": "わるいアイテム目撃情報"
+    },
+    {
+     "time": "26:36",
+     "label": "滝壺3分ゲーム紹介（Big Top Escape: 3 Minutes）"
+    },
+    {
+     "time": "29:56",
+     "label": "おたより紹介"
+    },
+    {
+     "time": "43:17",
+     "label": "アートワーククイズ"
+    },
+    {
+     "time": "50:52",
+     "label": "エンディング"
+    }
+   ],
+   "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/h9lsb2qmlig/episodes/138-30-e3uso0s",
+    "apple": "https://podcasts.apple.com/jp/podcast/%E7%AC%AC138%E5%9B%9E-%E3%81%BF%E3%82%93%E3%81%AA%E3%81%A7%E6%8E%A2%E3%81%9B-%E3%83%9E%E3%83%89%E3%83%AA%E3%82%AB%E4%B8%8D%E5%8B%95%E7%94%A3%E3%81%AE%E5%87%BA%E5%8F%A3-30%E7%A7%92%E3%81%A7%E8%A8%98%E6%86%B6%E3%81%97%E3%81%AA/id1749310211?i=1000809075236&uo=4"
+   },
+   "guid": "c0e56ba6-deb3-4dd9-b2e2-cf287d179cc3",
+   "date": "2026-12-23",
+   "date_estimated": false,
+   "featured_games": [
+    "みんなで探せ！マドリカ不動産の出口"
+   ],
+   "audio": "https://anchor.fm/s/f61a3794/podcast/play/132062684/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-23%2Fa3c38644-d61e-bedf-d097-051e8e3d49f2.mp3",
+   "duration": 3920,
+   "image": "assets/img/ep/138.jpg",
+   "image_src": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/41189133/41189133-1798029572004-dc5c537854a08.jpg"
   }
  ]
 }

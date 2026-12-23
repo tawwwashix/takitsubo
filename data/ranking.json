@@ -153,7 +153,7 @@
       "label": "シーズン3",
       "active": true,
       "start_round": 101,
-      "through_round": 136,
+      "through_round": 137,
       "entries": [
         {
           "round": 101,
@@ -1450,13 +1450,38 @@
           "round": 136,
           "listener": "emuda",
           "points": 1
+        },
+        {
+          "round": 137,
+          "listener": "ume",
+          "points": 10
+        },
+        {
+          "round": 137,
+          "listener": "天ぷらパーカー",
+          "points": 10
+        },
+        {
+          "round": 137,
+          "listener": "ゆぐみ",
+          "points": 100
+        },
+        {
+          "round": 137,
+          "listener": "キミヒコ",
+          "points": 1
+        },
+        {
+          "round": 137,
+          "listener": "emuda",
+          "points": 1
         }
       ],
       "ranking": [
         {
           "listener": "ume",
-          "points": 3382,
-          "awards": 36,
+          "points": 3392,
+          "awards": 37,
           "x_url": "https://x.com/ume_999",
           "rank": 1
         },
@@ -1476,22 +1501,22 @@
         },
         {
           "listener": "天ぷらパーカー",
-          "points": 2617,
-          "awards": 30,
+          "points": 2627,
+          "awards": 31,
           "x_url": "https://x.com/tempu_radio",
           "rank": 4
         },
         {
           "listener": "キミヒコ",
-          "points": 2140,
-          "awards": 33,
+          "points": 2141,
+          "awards": 34,
           "x_url": "https://x.com/lvss4x",
           "rank": 5
         },
         {
           "listener": "emuda",
-          "points": 2070,
-          "awards": 36,
+          "points": 2071,
+          "awards": 37,
           "x_url": "https://x.com/emuda01",
           "rank": 6
         },
@@ -1518,8 +1543,8 @@
         },
         {
           "listener": "ゆぐみ",
-          "points": 997,
-          "awards": 18,
+          "points": 1097,
+          "awards": 19,
           "x_url": "https://x.com/gozayugu",
           "rank": 10
         },
