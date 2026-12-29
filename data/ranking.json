@@ -3810,6 +3810,14 @@
       "image_source_url": "https://x.com/game_tktb/status/2134952027570802717",
       "image_source_index": 1,
       "image": "assets/img/awq/138.webp"
+    },
+    {
+      "round": 139,
+      "x_url": "https://x.com/game_tktb/status/2137488740096348191",
+      "image_index": 1,
+      "image_source_url": "https://x.com/game_tktb/status/2137488740096348191",
+      "image_source_index": 1,
+      "image": "assets/img/awq/139.webp"
     }
   ]
 }
