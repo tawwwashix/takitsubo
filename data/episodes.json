@@ -12453,6 +12453,68 @@
    "duration": 3920,
    "image": "assets/img/ep/138.jpg",
    "image_src": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/41189133/41189133-1798029572004-dc5c537854a08.jpg"
+  },
+  {
+   "number": 139,
+   "title": "ロックマン39周年記念クイズ！ エアコンマンは、いる？ いない？",
+   "tags": [
+    "記念回"
+   ],
+   "series": null,
+   "description": "久々のビデオポッドキャスト対応版！\nYouTube版とSpotify版は動画にクイズの問題文や答えが表示されます。\n\n100点満点の全14問、一緒に挑戦してロックマン初心者のイチィゴォーに勝とう！\n\n■チャプター\n(00:00)オープニング\n(02:16)○×問題\n(17:13)二択問題\n(27:56)四択問題\n(41:31)多答問題\n(54:20)得点発表・振り返り\n(1:04:59)エンディング\n\n■主な登場ゲームタイトル（★=メインで語ったタイトル）\n【本編】\n★ロックマンシリーズ\n\n【エンディング】\nウマ娘 プリティーダービー\nレイトン教授と蒸気の新世界\nMONOMOON\nBlue Prince\n日本語化Mod：https://github.com/ibushimaru/blue-prince-jp-localization\n\n■今週のゲーム実況\nMONOMOON\nhttps://www.youtube.com/playlist?list=PLU66d4q9dQWk\n\n■ゲームの滝壺公式サイト\nhttps://game-takitsubo.com/\n\n■出演\n夜中たわし：https://x.com/tawwwashix\nひゅうま：https://x.com/hyuuma_tktb\nイチィゴォー：https://x.com/ichigo_tktb\n\n■使用BGM・SE\n夢物語 / 騒音のない世界：https://www.youtube.com/watch?v=6AOOtngbVF8\nVelvet Five / なぐもりずの音楽室：https://www.youtube.com/watch?v=C9qHUu9wHzE\n優日のすたるじっく：https://www.youtube.com/@nostalgic_BGM\nきらきら魔法ガール / ゆめひつじ：https://www.youtube.com/watch?v=dgl43v4swfI\n効果音ラボ：https://soundeffect-lab.info/\nOtoLogic：https://otologic.jp\n\n■おたよりはこちら\nおたよりフォーム\nhttps://forms.gle/jot3ETXF19whQUEP9\nメールアドレス\ngame.tktb@gmail.com\n\n■SNS等\n公式X（旧Twitter）\nhttps://x.com/game_tktb\n\nインスタグラム\nhttps://www.instagram.com/game_tktb/\n\nYouTubeチャンネル\nhttps://www.youtube.com/@game-tktb\n\n感想等、ハッシュタグ #ゲームの滝壺 で投稿いただければ大変励みになります！",
+   "games": [
+    "ロックマンシリーズ",
+    "ウマ娘 プリティーダービー",
+    "レイトン教授と蒸気の新世界",
+    "MONOMOON",
+    "Blue Prince"
+   ],
+   "chapters": [
+    {
+     "time": "00:00",
+     "label": "オープニング"
+    },
+    {
+     "time": "02:16",
+     "label": "○×問題"
+    },
+    {
+     "time": "17:13",
+     "label": "二択問題"
+    },
+    {
+     "time": "27:56",
+     "label": "四択問題"
+    },
+    {
+     "time": "41:31",
+     "label": "多答問題"
+    },
+    {
+     "time": "54:20",
+     "label": "得点発表・振り返り"
+    },
+    {
+     "time": "1:04:59",
+     "label": "エンディング"
+    }
+   ],
+   "links": {
+    "spotify": "https://podcasters.spotify.com/pod/show/h9lsb2qmlig/episodes/139-39-e3vdmq9",
+    "apple": "https://podcasts.apple.com/jp/podcast/%E7%AC%AC139%E5%9B%9E-%E3%83%AD%E3%83%83%E3%82%AF%E3%83%9E%E3%83%B339%E5%91%A8%E5%B9%B4%E8%A8%98%E5%BF%B5%E3%82%AF%E3%82%A4%E3%82%BA-%E3%82%A8%E3%82%A2%E3%82%B3%E3%83%B3%E3%83%9E%E3%83%B3%E3%81%AF-%E3%81%84%E3%82%8B-%E3%81%84%E3%81%AA%E3%81%84/id1749310211?i=1000810124999&uo=4",
+    "listen": "https://listen.style/p/gamenotktb/5axvuudc",
+    "youtube": "https://www.youtube.com/watch?v=6f-UxCa3B4I"
+   },
+   "guid": "c1b8f445-5155-4f35-8343-674c89d16439",
+   "date": "2026-12-30",
+   "date_estimated": false,
+   "featured_games": [
+    "ロックマンシリーズ"
+   ],
+   "audio": "https://anchor.fm/s/f61a3794/podcast/play/132618505/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-30%2F441047070-44100-2-321ecc75926fa.mp3",
+   "duration": 4639,
+   "image": "assets/img/ep/139.jpg",
+   "image_src": "https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_episode/41189133/41189133-1798636225252-d0986846d2de9.jpg"
   }
  ]
 }
